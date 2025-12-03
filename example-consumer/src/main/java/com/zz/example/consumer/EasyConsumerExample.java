@@ -2,19 +2,18 @@ package com.zz.example.consumer;
 
 import com.zz.example.common.model.User;
 import com.zz.example.common.service.UserService;
-import lombok.extern.slf4j.Slf4j;
+import com.zz.zzrpc.proxy.ServiceProxyFactory;
 
-@Slf4j
 public class EasyConsumerExample {
     public static void main(String[] args) {
-        log.info("example-consumer运行了");
-        UserService userService = null;
+        UserService userService = ServiceProxyFactory.getProxy(UserService.class);
+
         User user=new User();
         user.setName("zz");
-        String result = userService.getUserName(user);
+        User result = userService.getUser(user);
         if(result!=null)
         {
-            System.out.println(result);
+            System.out.println(result.getName());
         }
         else
         {
